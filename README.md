@@ -3,8 +3,8 @@
 从保存目录运行，或向 Python 传入脚本的绝对路径。使用原有 GPU 版解释器。脚本调用官方 CLIP 的本地图像预处理和分词，执行整图和文本编码、归一化余弦相似度和候选排序。输出为单张图像的一次运行，不应作为数据集准确率。
 
 ```powershell
-$py = 'D:\Moshishibie\pytorch\.venv\Scripts\python.exe'
-$entry = 'D:\桌面文件\gradduate\研究代码\clip_baseline\run_clip.py'
+$py = '<VENV_PYTHON>'
+$entry = '<PROJECT_DIR>/run_clip.py'
 & $py -X utf8 -B $entry --check
 ```
 
@@ -18,7 +18,7 @@ $entry = 'D:\桌面文件\gradduate\研究代码\clip_baseline\run_clip.py'
 如果没有可用的官方源码或小依赖，以下命令可作为隔离准备方案。取得需要的批准后执行，`--target` 只能指向新建的项目目录，`--no-deps` 禁止解析 torch 和 torchvision 等传递依赖。只补齐已确认缺失的包。包版本面向当前 CPython 3.13 x64，`regex` 需使用该平台的 wheel。
 
 ```powershell
-$baseline = 'D:\桌面文件\gradduate\研究代码\clip_baseline'
+$baseline = '<PROJECT_DIR>'
 $clipSource = Join-Path $baseline 'vendor\CLIP'
 $clipDeps = Join-Path $baseline '.deps'
 New-Item -ItemType Directory -Path (Split-Path -Parent $clipSource) -Force | Out-Null
@@ -30,7 +30,7 @@ git -C $clipSource checkout --detach d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
 ## 运行
 
 ```powershell
-$baseline = 'D:\桌面文件\gradduate\研究代码\clip_baseline'
+$baseline = '<PROJECT_DIR>'
 $runArgs = @(
   '--clip-source', (Join-Path $baseline 'vendor\CLIP'),
   '--deps', (Join-Path $baseline '.deps'),
